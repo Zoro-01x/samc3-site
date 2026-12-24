@@ -1,34 +1,40 @@
 import type { Metadata } from "next";
+import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "AI Systems for Surat Textile & Diamond Businesses | Sam",
+  title: "Sam — AI systems that run the repeat work | Surat",
   description:
-    "I build AI software for Surat businesses — textile shops, diamond traders, manufacturers. WhatsApp automation, inventory systems, AI tools that run your business while you sleep. Talk to me on WhatsApp or Instagram.",
-  keywords: [
-    "AI software Surat",
-    "textile business software",
-    "diamond trading software Surat",
-    "WhatsApp automation",
-    "AI systems Surat",
-    "business software Gujarat",
-    "inventory management Surat",
-    "Sam AI architect",
-  ],
+    "Custom AI software for Surat's textile, diamond and manufacturing businesses: WhatsApp replies, order follow-ups, stock and rate tools, reports from your own records. Free 15-minute call, one-page scope in 48 hours.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen antialiased flex flex-col">
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
         <Nav />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>
